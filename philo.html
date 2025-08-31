@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Philosophy - Fosu Theresah Boatemaa</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(90deg, #2c3e50, #3b4c66);
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            width: 70px;
+            height: 70px;
+            position: absolute;
+            left: 40px;
+            top: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.1);
+        }
+        .header-title h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+        nav {
+            background-color: #3b4c66;
+            width: 100%;
+            padding: 12px 0; /* Reduced padding */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Reduced gap */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0.97;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem; /* Reduced font size */
+            padding: 8px 16px; /* Reduced padding */
+            border-radius: 20px; /* Slightly smaller border-radius */
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #1abc9c;
+            color: white;
+        }
+        nav a.active {
+            background-color: #1abc9c;
+            border: 2px solid #16a085;
+            font-weight: 600;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-left: 4px solid #1abc9c;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-top: 30px;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        h3.active {
+            background-color: rgba(26, 188, 156, 0.1);
+        }
+        p, ul {
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #333;
+            padding: 0 10px;
+        }
+        ul {
+            list-style-type: circle;
+            padding-left: 30px;
+        }
+        .pagination {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .pagination a {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        .pagination a:hover {
+            background-color: #1abc9c;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            transition: transform 0.3s ease;
+        }
+        .hamburger:hover {
+            transform: rotate(90deg);
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .logo {
+                width: 50px;
+                height: 50px;
+                left: 20px;
+                top: 15px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+            .hamburger {
+                display: block;
+            }
+            nav {
+                display: none;
+                flex-direction: column;
+                padding: 10px; /* Reduced padding */
+                gap: 10px; /* Reduced gap */
+                background-color: #3b4c66;
+            }
+            nav.active {
+                display: flex;
+            }
+            nav a {
+                font-size: 0.85rem; /* Reduced font size */
+                padding: 6px 14px; /* Reduced padding */
+            }
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .pagination a {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="photo.jpg" alt="Logo" class="logo">
+        <div class="header-title">
+            <h1>MY TEACHING PHILOSOPHY</h1>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </header>
+    <nav id="nav-menu" class="nav-menu">
+        <a href="#introduction">Introduction</a>
+        <a href="#philosophy">My Teaching Philosophy</a>
+        <a href="#validity">Why This Philosophy is Valid</a>
+        <a href="#implementation">Putting My Teaching Philosophy into Practice</a>
+        <a href="#effectiveness">Effectiveness</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+    <div class="container">
+        <section id="teaching-philosophy">
+            <h2>Teaching Philosophy</h2>
+            <h3 id="introduction">Introduction</h3>
+            <p>Every effective teacher needs to have a well-defined teaching philosophy. This refers to a collection of principles that shape how they deliver lessons and support student achievement. The term “philosophy” originates from two Greek words: “philo,” which means “love,” and “sophia,” which means “wisdom.” Therefore, philosophy can be understood as a love for wisdom. It requires deep reflection on one’s values, beliefs, and actions (Zhou, 2021).</p>
+            <h3 id="philosophy">My Teaching Philosophy</h3>
+            <p>To me, teaching is most powerful when students are fully involved in the learning process. Learning shouldn’t be one-sided, where the teacher talks and the students just listen. I see my students as individuals who arrive with their own backgrounds, experiences, and ways of thinking. They are not empty vessels—I aim to create a classroom where they explore, question, and grow through their own active participation.</p>
+            <h3 id="validity">Why This Philosophy is Valid</h3>
+            <p>This approach aligns closely with the constructivist theory of learning, which suggests that people develop new knowledge by connecting it to their prior understanding and real-life experiences (James, 2022). That’s why I don’t view students as empty slates. Instead, I make an effort to link new lessons to what they already know and encourage them to take an active role in the learning process.</p>
+            <h3 id="implementation">Putting My Teaching Philosophy into Practice</h3>
+            <p>To bring this philosophy to life in the classroom, I focus on a student-centered approach. I use interactive methods like class discussions, teamwork, problem-solving activities, and hands-on projects. These strategies give students the chance to express their ideas, ask questions, and engage meaningfully with the subject. I also work to create a supportive and inclusive environment where every student feels comfortable sharing their thoughts. This not only encourages participation but also promotes mutual respect and learning from different perspectives.</p>
+            <h3 id="effectiveness">Effectiveness of My Teaching Philosophy</h3>
+            <p>I have observed a noticeable increase in students’ confidence and interest in ICT. They are no longer learning just to pass exams, but are genuinely eager to build skills that will benefit them in the future. This positive shift is evident through their enthusiastic participation in lessons, thoughtful contributions during discussions, and willingness to explore new tools and technologies beyond the syllabus. Many students now take initiative in group projects, assist peers, and even show curiosity about real-world applications of ICT in areas like business, communication, and innovation. Their improvement is also reflected in higher scores on class exercises, assignments, quizzes, and mid-semester tests. Overall, it is clear that their engagement with ICT has grown deeper and more meaningful.</p>
+            <h3 id="conclusion">Conclusion</h3>
+            <p>I strongly believe that every student is unique and deserves to be treated as an individual in the teaching and learning process. For education to be truly effective, students must be actively engaged in lessons rather than passively receiving information. When students participate fully, their understanding deepens, and they are more likely to master the subject matter. As Plutarch wisely said, "The mind is not a vessel to be filled, but a fire to be kindled." This captures my belief that education should inspire curiosity, ignite critical thinking, and empower students to take ownership of their learning journey.</p>
+            <h3>References</h3>
+            <ul>
+                <li>James, T. (2022). <em>Constructivism in Today’s Classrooms: A Modern Guide for Educators</em>. EduPress.</li>
+                <li>Zhou, M. (2021). <em>Philosophy in Simple Terms: Understanding Wisdom in Modern Education</em>. New Leaf Publishers.</li>
+            </ul>
+        </section>
+        <section class="pagination">
+            <a href="index.html">Back to Home</a>
+            <a href="refl.html">Next Section</a>
+        </section>
+    </div>
+    <script>
+        // Smooth scrolling for nav and pagination links (excluding external links)
+        document.querySelectorAll('nav a, .pagination a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                        // Set active class for nav links
+                        if (this.parentElement.classList.contains('nav-menu')) {
+                            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        // Highlight active section heading
+                        document.querySelectorAll('h3').forEach(h3 => h3.classList.remove('active'));
+                        targetElement.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section h3');
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === currentSection) {
+                    a.classList.add('active');
+                }
+            });
+            document.querySelectorAll('h3').forEach(h3 => {
+                h3.classList.remove('active');
+                if (h3.getAttribute('id') === currentSection) {
+                    h3.classList.add('active');
+                }
+            });
+        });
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

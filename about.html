@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Fosu Boatemaa Theresah - Graphic Designer & I.T. Tutor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for hover effects and animations */
+    :root {
+      --primary: #3D5A80;
+      --primary-light: #6B8CB2;
+      --primary-dark: #2A3F5A;
+      --accent: #E76F51;
+      --light: #F8F9FA;
+      --dark: #2D3748;
+      --gray: #718096;
+      --transition: all 0.3s ease;
+    }
+    .hover-scale:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] font-sans min-h-screen flex items-center justify-center">
+  <div class="container mx-auto px-4 py-12 max-w-5xl">
+    <!-- Header Section -->
+    <header class="text-center mb-12 fade-in">
+      <h1 class="text-5xl font-extrabold text-[var(--primary)]">Fosu Boatemaa Theresah</h1>
+      <p class="text-xl text-[var(--accent)] mt-2">Graphic Designer & I.T. Tutor</p>
+    </header>
+
+    <!-- Main Content -->
+    <section class="flex flex-col md:flex-row items-center justify-center gap-12 bg-white rounded-2xl shadow-xl p-8 hover-scale">
+      <!-- Image Placeholder -->
+      <div class="w-full md:w-1/3 flex justify-center">
+        <div class="flex flex-col items-center">
+          <img src="photo.jpg" alt="Fosu Theresah Boatemaa Profile Picture" class="w-48 h-48 rounded-full object-cover border-4 border-[var(--primary-light)] shadow-md">
+          <p class="text-center text-sm text-[var(--gray)] mt-4"></p>
+        </div>
+      </div>
+
+      <!-- About Text -->
+      <div class="w-full md:w-2/3">
+        <h2 class="text-3xl font-semibold text-[var(--primary)] mb-4">About Me</h2>
+        <p class="text-[var(--dark)] mb-4 leading-relaxed">
+          Hello! I'm Fosu Boatemaa Theresah, a passionate Graphic Designer and I.T. Tutor with a flair for creativity and a commitment to education. With extensive experience in both fields, I bring ideas to life through stunning visuals and empower others to master technology.
+        </p>
+        <p class="text-[var(--dark)] mb-4 leading-relaxed">
+          As a Graphic Designer, I specialize in creating impactful branding, digital art, and marketing materials that resonate with audiences. My designs are crafted to balance aesthetics and functionality, ensuring every project leaves a lasting impression.
+        </p>
+        <p class="text-[var(--dark)] mb-4 leading-relaxed">
+          As an I.T. Tutor, I’m dedicated to making technology approachable. From coding to software proficiency and problem-solving, I guide my students to confidently navigate the digital landscape with practical, hands-on lessons.
+        </p>
+      </div>
+    </section>
+
+    <!-- Back to Home Button -->
+    <section class="text-center mt-12 fade-in">
+      <a href="index.html" class="inline-block bg-[var(--primary)] text-white px-8 py-3 rounded-lg hover:bg-[var(--primary-dark)] transition duration-300 shadow-md">Back to Home</a>
+    </section>
+  </div>
+</body>
+</html>

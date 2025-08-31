@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fosu Theresah Boatemaa - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #3D5A80;
+      --primary-light: #6B8CB2;
+      --primary-dark: #2A3F5A;
+      --accent: #E76F51;
+      --light: #F8F9FA;
+      --dark: #2D3748;
+      --gray: #718096;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      line-height: 1.6;
+      height: 100vh;
+    }
+    
+    .container {
+      display: flex;
+      width: 95%;
+      max-width: 1000px;
+      height: 82vh;
+      max-height: 580px;
+      background-color: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+      transition: var(--transition);
+    }
+    
+    .container:hover {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .sidebar {
+      width: 38%;
+      background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+      padding: 25px 15px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232a3f5a' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    
+    .sidebar-header {
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .sidebar-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      color: white;
+      margin-bottom: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    
+    .nav-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+      flex-grow: 1;
+    }
+    
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 8px 6px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: var(--transition);
+      font-weight: 400;
+      font-size: 0.75em;
+      text-align: center;
+      justify-content: center;
+    }
+    
+    .nav-links a i {
+      margin-right: 6px;
+      font-size: 0.85em;
+      width: 16px;
+      text-align: center;
+    }
+    
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .main-content {
+      width: 62%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+    
+    .profile {
+      text-align: center;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    
+    .profile-img-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 15px;
+    }
+    
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-light);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+      transition: var(--transition);
+    }
+    
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    
+    .profile-title {
+      font-size: 0.95em;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: 500;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .profile-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 35px;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85em;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 3px 8px rgba(61, 90, 128, 0.25);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(61, 90, 128, 0.35);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    
+    .btn-secondary:hover {
+      background-color: rgba(61, 90, 128, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .btn i {
+      margin-right: 6px;
+      font-size: 0.9em;
+    }
+    
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+        height: 95vh;
+        max-height: none;
+      }
+      
+      .sidebar, .main-content {
+        width: 100%;
+      }
+      
+      .sidebar {
+        padding: 15px;
+        max-height: 50%;
+      }
+      
+      .nav-links {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      
+      .nav-links a {
+        padding: 7px 5px;
+        font-size: 0.7em;
+      }
+      
+      .nav-links a i {
+        margin-right: 4px;
+        font-size: 0.8em;
+      }
+      
+      .profile-name {
+        font-size: 1.6em;
+      }
+      
+      .main-content {
+        padding: 15px;
+        max-height: 55%;
+      }
+      
+      .profile-img-container {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 12px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      body {
+        padding: 10px;
+      }
+      
+      .container {
+        width: 100%;
+        height: 95vh;
+        border-radius: 12px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 200px;
+        padding: 8px 18px;
+      }
+      
+      .profile-name {
+        font-size: 1.5em;
+      }
+      
+      .nav-links a {
+        font-size: 0.65em;
+        padding: 6px 5px;
+      }
+      
+      .sidebar-header h2 {
+        font-size: 1.6em;
+      }
+      
+      .profile-title {
+        font-size: 0.9em;
+      }
+      
+      .nav-links {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>CONTENT</h2>
+      </div>
+      
+      <div class="nav-links">
+        <a href="philo.html"><i class="fas fa-chalkboard-teacher"></i> Teaching Philosophy</a>
+        <a href="refl.html"><i class="fas fa-medal"></i> Reflective Practice</a>
+        <a href="cv.html"><i class="fas fa-file-alt"></i> Curriculum Vitae</a>
+        <a href="record.html"><i class="fas fa-book"></i> Internship Record</a>
+        <a href="lesson.html"><i class="fas fa-notes-medical"></i> Lesson Notes</a>
+        <a href="piandvi.html"><i class="fas fa-images"></i>Pictures & Videos</a>
+        <a href="Tlms.html"><i class="fas fa-tools"></i> TLM's</a>
+        <a href="Test.html"><i class="fas fa-edit"></i> Exercise & Test</a>
+        <a href="scheme.html"><i class="fas fa-check-double"></i> Marking Scheme</a>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div class="profile">
+        <div class="profile-img-container">
+          <img src="photo.jpg" alt="Fosu Theresah Boatemaa" class="profile-img" />
+        </div>
+        <h1 class="profile-name">FOSU BOATEMAA THERESAH</h1>
+        <div class="profile-title">GRAPHIC DESIGNER & I.T TUTOR</div>
+        
+        <div class="action-buttons">
+          <a href="tel:+233205225371" class="btn btn-primary"><i class="fas fa-phone"></i> Contact Me</a>
+          <a href="about.html" class="btn btn-secondary"><i class="fas fa-user"></i> About Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple animation for page elements
+    document.addEventListener('DOMContentLoaded', function() {
+      const profileImg = document.querySelector('.profile-img');
+      const profileName = document.querySelector('.profile-name');
+      const profileTitle = document.querySelector('.profile-title');
+      const actionButtons = document.querySelector('.action-buttons');
+      
+      // Add animation classes
+      setTimeout(() => {
+        if (profileImg) {
+          profileImg.style.opacity = '1';
+          profileImg.style.transform = 'scale(1)';
+        }
+      }, 300);
+      
+      setTimeout(() => {
+        if (profileName) {
+          profileName.style.opacity = '1';
+          profileName.style.transform = 'translateY(0)';
+        }
+      }, 500);
+      
+      setTimeout(() => {
+        if (profileTitle) {
+          profileTitle.style.opacity = '1';
+          profileTitle.style.transform = 'translateY(0)';
+        }
+      }, 700);
+      
+      setTimeout(() => {
+        if (actionButtons) {
+          actionButtons.style.opacity = '1';
+          actionButtons.style.transform = 'translateY(0)';
+        }
+      }, 900);
+      
+      // Add initial styles for animation
+      const elementsToAnimate = [profileImg, profileName, profileTitle, actionButtons];
+      elementsToAnimate.forEach(el => {
+        if (el) {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        }
+      });
+      
+      if (profileImg) {
+        profileImg.style.transform = 'scale(0.8)';
+      }
+      
+      [profileName, profileTitle, actionButtons].forEach(el => {
+        if (el) {
+          el.style.transform = 'translateY(15px)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

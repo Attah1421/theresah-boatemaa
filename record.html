@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Internship Record Book</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4B5563, #6B7280);
+      color: #E0E0E0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(to right, #4B5563, #9CA3AF);
+      color: #E0E0E0;
+      padding: 50px 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 60px auto;
+      background: #2D3748;
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    h2 {
+      color: #B0B0B0;
+      font-size: 2rem;
+      margin-bottom: 35px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .file-link {
+      display: inline-block;
+      background: linear-gradient(to right, #6B7280, #9CA3AF);
+      color: white;
+      text-decoration: none;
+      padding: 16px 35px;
+      border-radius: 60px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .file-link:hover {
+      background: linear-gradient(to right, #4B5563, #7C8B9B);
+      transform: scale(1.05);
+    }
+
+    .back-link, .next-link {
+      display: inline-block;
+      background-color: #4B5563;
+      color: #B0B0B0;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 60px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-link:hover, .next-link:hover {
+      background-color: #6B7280;
+      transform: scale(1.04);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.95rem;
+      color: #E0E0E0;
+      background-color: #2D3748;
+      border-top: 1px solid #B0B0B0;
+      margin-top: 70px;
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      margin: 20px auto;
+      display: none;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      animation: borderGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes borderGlow {
+      0% { border-color: #4B5563; box-shadow: 0 0 5px rgba(75, 85, 99, 0.5); }
+      50% { border-color: #9CA3AF; box-shadow: 0 0 15px rgba(156, 163, 175, 0.7); }
+      100% { border-color: #4B5563; box-shadow: 0 0 5px rgba(75, 85, 99, 0.5); }
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      aspect-ratio: 1 / 1.414;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #2D3748, #4B5563);
+      padding: 10px;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #B0B0B0;
+      padding: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .slide-selector {
+      margin: 10px auto;
+      text-align: center;
+      display: none;
+    }
+
+    .slide-selector label {
+      color: #B0B0B0;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .slide-selector select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #B0B0B0;
+      background-color: #2D3748;
+      color: #E0E0E0;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .slide-selector select:hover {
+      border-color: #D1D5DB;
+    }
+
+    .slide-selector select:focus {
+      outline: none;
+      border-color: #D1D5DB;
+      box-shadow: 0 0 5px rgba(209, 213, 219, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        max-width: 250px;
+      }
+
+      .slide-selector select {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>INTERNSHIP RECORD BOOK</h1>
+  </header>
+
+  <div class="container">
+    <h2>Available Images</h2>
+
+    <div class="button-group">
+      <button class="file-link" onclick="showSlideshow('scheme')">View Record Book</button>
+    </div>
+
+    <!-- Record Book Slideshow -->
+    <div class="slideshow-container" id="schemeSlideshow">
+      <img class="slide scheme-slide" src="y1.jpg" alt="Record Book Slide 1">
+      <img class="slide scheme-slide" src="y2.jpg" alt="Record Book Slide 2">
+      <img class="slide scheme-slide" src="y3.jpg" alt="Record Book Slide 3">
+      <img class="slide scheme-slide" src="y4.jpg" alt="Record Book Slide 4">
+      <img class="slide scheme-slide" src="y5.jpg" alt="Record Book Slide 5">
+      <img class="slide scheme-slide" src="y6.jpg" alt="Record Book Slide 6">
+      <img class="slide scheme-slide" src="y7.jpg" alt="Record Book Slide 7">
+      <img class="slide scheme-slide" src="y8.jpg" alt="Record Book Slide 8">
+      <img class="slide scheme-slide" src="y9.jpg" alt="Record Book Slide 9">
+      <img class="slide scheme-slide" src="y10.jpg" alt="Record Book Slide 10">
+      <img class="slide scheme-slide" src="y11.jpg" alt="Record Book Slide 11">
+      <img class="slide scheme-slide" src="y12.jpg" alt="Record Book Slide 12">
+      <img class="slide scheme-slide" src="y13.jpg" alt="Record Book Slide 13">
+      <img class="slide scheme-slide" src="y14.jpg" alt="Record Book Slide 14">
+      <img class="slide scheme-slide" src="y15.jpg" alt="Record Book Slide 15">
+      <img class="slide scheme-slide" src="y16.jpg" alt="Record Book Slide 16">
+      <img class="slide scheme-slide" src="y17.jpg" alt="Record Book Slide 17">
+      <img class="slide scheme-slide" src="y18.jpg" alt="Record Book Slide 18">
+      <img class="slide scheme-slide" src="y19.jpg" alt="Record Book Slide 19">
+      <img class="slide scheme-slide" src="y20.jpg" alt="Record Book Slide 20">
+      <img class="slide scheme-slide" src="y21.jpg" alt="Record Book Slide 21">
+      <img class="slide scheme-slide" src="y22.jpg" alt="Record Book Slide 22">
+      <button class="prev" onclick="changeSlide('scheme', -1)">&#10094;</button>
+      <button class="next" onclick="changeSlide('scheme', 1)">&#10095;</button>
+    </div>
+    <div class="slide-selector" id="schemeSlideSelector" style="display: none;">
+      <label for="schemeSlideNumber">Select Record Book Slide:</label>
+      <select id="schemeSlideNumber" onchange="jumpToSlide('scheme', this.value)">
+        <option value="0">Slide 1</option>
+        <option value="1">Slide 2</option>
+        <option value="2">Slide 3</option>
+        <option value="3">Slide 4</option>
+        <option value="4">Slide 5</option>
+        <option value="5">Slide 6</option>
+        <option value="6">Slide 7</option>
+        <option value="7">Slide 8</option>
+        <option value="8">Slide 9</option>
+        <option value="9">Slide 10</option>
+        <option value="10">Slide 11</option>
+        <option value="11">Slide 12</option>
+        <option value="12">Slide 13</option>
+        <option value="13">Slide 14</option>
+        <option value="14">Slide 15</option>
+        <option value="15">Slide 16</option>
+        <option value="16">Slide 17</option>
+        <option value="17">Slide 18</option>
+        <option value="18">Slide 19</option>
+        <option value="19">Slide 20</option>
+        <option value="20">Slide 21</option>
+        <option value="21">Slide 22</option>
+      </select>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html" class="back-link" aria-label="Return to homepage">← Back to Home</a>
+      <a href="cv.html" class="back-link" aria-label="Return to previous page">← Back to Page</a>
+      <a href="lesson.html" class="next-link" aria-label="Go to next page">Next Page →</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Internship Portal - Department of Information Technology Education
+  </footer>
+
+  <script>
+    let schemeCurrentSlide = 0;
+    const schemeSlides = document.querySelectorAll('.scheme-slide');
+    const schemeSlideshow = document.getElementById('schemeSlideshow');
+    const schemeSlideSelector = document.getElementById('schemeSlideSelector');
+    const schemeSlideNumberSelect = document.getElementById('schemeSlideNumber');
+
+    function showSlideshow(type) {
+      if (type === 'scheme') {
+        schemeSlideshow.style.display = 'block';
+        schemeSlideSelector.style.display = 'block';
+        showSlide('scheme', schemeCurrentSlide);
+        schemeSlideNumberSelect.value = schemeCurrentSlide;
+        schemeSlideshow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showSlide(type, index) {
+      const slides = schemeSlides;
+      const slideNumberSelect = schemeSlideNumberSelect;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      slideNumberSelect.value = index;
+    }
+
+    function changeSlide(type, direction) {
+      let currentSlide = schemeCurrentSlide;
+      const slides = schemeSlides;
+      currentSlide += direction;
+      if (currentSlide < 0) {
+        currentSlide = slides.length - 1;
+      } else if (currentSlide >= slides.length) {
+        currentSlide = 0;
+      }
+      schemeCurrentSlide = currentSlide;
+      showSlide(type, currentSlide);
+    }
+
+    function jumpToSlide(type, slideNumber) {
+      const currentSlide = parseInt(slideNumber);
+      const slides = schemeSlides;
+      if (currentSlide >= 0 && currentSlide < slides.length) {
+        schemeCurrentSlide = currentSlide;
+        showSlide(type, currentSlide);
+      }
+    }
+  </script>
+</body>
+</html>

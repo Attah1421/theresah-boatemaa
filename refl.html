@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflective Practice - Fosu Theresah Boatemaa</title>
+  <style>
+    /* ---------- GENERAL STYLING ---------- */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ecf0f1;
+      display: flex;
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: 220px; /* Reduced width */
+      background: linear-gradient(180deg, #2c3e50, #1a252f);
+      color: white;
+      height: 100vh;
+      position: fixed;
+      padding: 15px 0; /* Reduced padding */
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 1.3em; /* Reduced font size */
+      margin-bottom: 15px; /* Reduced margin */
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px; /* Reduced padding */
+    }
+
+    .sidebar ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 3px 0; /* Reduced margin */
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      font-size: 0.95em; /* Reduced font size */
+      padding: 8px 15px; /* Reduced padding */
+      border-radius: 5px; /* Slightly smaller border-radius */
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .sidebar ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateX(4px);
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .content {
+      margin-left: 240px; /* Adjusted for smaller sidebar */
+      padding: 30px;
+      width: calc(100% - 240px);
+      background-color: white;
+      min-height: 100vh;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .content h1 {
+      color: #2c3e50;
+      border-bottom: 3px solid #2c3e50;
+      padding-bottom: 10px;
+      font-size: 2.3em;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .content h2 {
+      color: #34495e;
+      margin-top: 30px;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .content h2.zoomed {
+      transform: scale(1.2);
+      color: #2980b9;
+    }
+
+    .content p, 
+    .content ul, 
+    .content ol {
+      line-height: 1.6;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .content ul, .content ol {
+      padding-left: 20px;
+    }
+
+    .content ul li, 
+    .content ol li {
+      margin-bottom: 8px;
+    }
+
+    /* ---------- NAVIGATION BUTTONS ---------- */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .nav-buttons button {
+      padding: 12px 24px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #1f6391;
+      transform: scale(1.12);
+    }
+
+    /* ---------- LOGO ---------- */
+    .logo {
+      width: 70px;
+      height: 70px;
+      display: block;
+      margin: 15px auto 20px auto;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    /* ---------- RESPONSIVE DESIGN ---------- */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 180px; /* Reduced width */
+        padding: 10px 0; /* Reduced padding */
+      }
+      .sidebar h2 {
+        font-size: 1.1em; /* Reduced font size */
+        margin-bottom: 10px; /* Reduced margin */
+        padding-bottom: 6px; /* Reduced padding */
+      }
+      .sidebar ul li a {
+        font-size: 0.85em; /* Reduced font size */
+        padding: 6px 12px; /* Reduced padding */
+      }
+      .content {
+        margin-left: 200px; /* Adjusted for smaller sidebar */
+        width: calc(100% - 200px);
+        padding: 20px;
+      }
+      .content h1 {
+        font-size: 1.8em;
+      }
+      .nav-buttons button {
+        padding: 10px 20px;
+        font-size: 0.95em;
+      }
+      .logo {
+        width: 50px;
+        height: 50px;
+        margin: 10px auto 15px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <img src="photo.jpg" alt="Logo" class="logo">
+    <h2>Navigation</h2>
+    <ul>
+      <li><a href="#reflective-practice" onclick="zoomSection('reflective-practice')">Reflective Practice</a></li>
+      <li><a href="#coverage" onclick="zoomSection('coverage')">Coverage</a></li>
+      <li><a href="#rpk" onclick="zoomSection('rpk')">Relevant Previous Knowledge</a></li>
+      <li><a href="#objectives" onclick="zoomSection('objectives')">Objectives</a></li>
+      <li><a href="#tlms" onclick="zoomSection('tlms')">TLMs</a></li>
+      <li><a href="#activities" onclick="zoomSection('activities')">Activities</a></li>
+      <li><a href="#core-points" onclick="zoomSection('core-points')">Core Points</a></li>
+      <li><a href="#strengths" onclick="zoomSection('strengths')">Strengths</a></li>
+      <li><a href="#weaknesses" onclick="zoomSection('weaknesses')">Weaknesses</a></li>
+      <li><a href="#innovative-solution" onclick="zoomSection('innovative-solution')">Innovative Solution</a></li>
+      <li><a href="#remarks" onclick="zoomSection('remarks')">Remarks</a></li>
+      <li><a href="#insights" onclick="zoomSection('insights')">Insights Gained</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>Reflective Practice - Fosu Theresah Boatemaa</h1>
+
+    <section id="reflective-practice">
+      <h2>Reflective Practice</h2>
+      <p>Reflective practice is an active process that involves observing your own teaching experiences in order to analyze them closely. It entails examining your daily activities to identify strengths and weaknesses, allowing you to become aware of challenges and discover effective solutions to address them.</p>
+    </section>
+
+    <section id="coverage">
+      <h2>Coverage</h2>
+      <ul>
+        <li><strong>School of Practice:</strong> Nana Akosuah Akyeamaah Junior High School</li>
+        <li><strong>Subject Taught:</strong> Computing</li>
+        <li><strong>Topic:</strong> Social Media</li>
+        <li><strong>Date:</strong> 24th January, 2025</li>
+        <li><strong>Class:</strong> 7</li>
+        <li><strong>Duration:</strong> One Hour</li>
+        <li><strong>Reference:</strong> Current Computing Textbook</li>
+      </ul>
+    </section>
+
+    <section id="rpk">
+      <h2>Relevant Previous Knowledge (R.P.K.)</h2>
+      <p>Students were familiar with the uses of social media.</p>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <p>By the end of the lesson, students will be able to:</p>
+      <ul>
+        <li>Define Social media</li>
+        <li>Give three examples of social media with two examples each</li>
+        <li>Mention two types of social media</li>
+        <li>List three uses of social media</li>
+      </ul>
+    </section>
+
+    <section id="tlms">
+      <h2>TLMs</h2>
+      <p>Pictures/videos of social media platforms and current computing textbook</p>
+    </section>
+
+    <section id="activities">
+      <h2>Activities</h2>
+      <p><strong>Introduction:</strong> Through questions and answers, teacher guides learners to brainstorm how social media works through the internet.</p>
+      <ol>
+        <li>Teacher guides learners to discuss the meaning of Social media.</li>
+        <li>Teacher guides learners to brainstorm how social media works through the internet.</li>
+        <li>Through questions and answers, teacher writes the ceiling points on the board for students to copy.</li>
+        <li>Teacher guides learners to brainstorm the characteristics of social media.</li>
+      </ol>
+    </section>
+
+    <section id="core-points">
+      <h2>Core Points</h2>
+      <p><strong>Social media:</strong> Online platforms or tools that allow users to create, share, and interact with content, information, or other users.</p>
+      <p><strong>Three examples of social media:</strong></p>
+      <ul>
+        <li>Facebook</li>
+        <li>Twitter</li>
+        <li>Instagram</li>
+      </ul>
+      <p><strong>Types of Social media:</strong></p>
+      <ul>
+        <li>Social networking site (e.g., Facebook, LinkedIn)</li>
+        <li>Microblogging platforms (e.g., Twitter, Tumblr)</li>
+      </ul>
+      <p><strong>Three uses of social media:</strong></p>
+      <ul>
+        <li>Connecting with friends and family</li>
+        <li>Sharing information and experiences</li>
+        <li>Networking and professional development</li>
+      </ul>
+    </section>
+
+    <section id="strengths">
+      <h2>Strengths of the Lesson</h2>
+      <ul>
+        <li>Lesson objective clearly stated</li>
+        <li>Orderly presentation of the lesson</li>
+        <li>Classroom management and class control was good</li>
+        <li>Excellent use of Teaching and Learning materials</li>
+      </ul>
+    </section>
+
+    <section id="weaknesses">
+      <h2>Weaknesses of the Lesson</h2>
+      <ul>
+        <li>Student involvement could have been improved</li>
+      </ul>
+    </section>
+
+    <section id="innovative-solution">
+      <h2>Innovative Solution</h2>
+      <p>I would use more examples and also employ diverse teaching and learning approaches such as group discussions and presentations to improve student involvement in lesson delivery.</p>
+    </section>
+
+    <section id="remarks">
+      <h2>Remarks</h2>
+      <p>The lesson was successful, as most learners performed very well in the assessment given to them.</p>
+    </section>
+
+    <section id="insights">
+      <h2>Insights Gained</h2>
+      <p>I discovered that involving students in the teaching and learning process is one of the best tools to use as a teacher. Teaching government using diverse teaching techniques is the best way to achieve one’s objective without difficulty.</p>
+    </section>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button onclick="window.location.href='philo.html'">⬅ Back</button>
+      <button onclick="window.location.href='index.html'">🏠 Home</button>
+      <button onclick="window.location.href='cv.html'">Next ➡</button>
+    </div>
+  </div>
+
+  <script>
+    function zoomSection(sectionId) {
+      document.querySelectorAll('.content h2').forEach(h2 => {
+        h2.classList.remove('zoomed');
+      });
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        const targetH2 = targetSection.querySelector('h2');
+        if (targetH2) {
+          targetH2.classList.add('zoomed');
+          setTimeout(() => {
+            targetH2.classList.remove('zoomed');
+          }, 1000);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
